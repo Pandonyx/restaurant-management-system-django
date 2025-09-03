@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Restaurant Tables</title>
+  </head>
+  <body>
+    <h1>Tables</h1>
+    <table
+      border="1"
+      cellpadding="5">
+      <tr>
+        <th>Number</th>
+        <th>Seats</th>
+      </tr>
+      {% for table in tables %}
+      <tr>
+        <td>{{ table.number }}</td>
+        <td>{{ table.seats }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="2">No tables found.</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>

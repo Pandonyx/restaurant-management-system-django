@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Restaurant Menu</title>
+  </head>
+  <body>
+    <h1>Menu</h1>
+    <ul>
+      {% for item in items %}
+      <li>
+        {{ item.name }} - {{ item.price }} {% if item.available %} (Available)
+        {% else %} (Not available) {% endif %}
+      </li>
+      {% empty %}
+      <li>No menu items found.</li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>
