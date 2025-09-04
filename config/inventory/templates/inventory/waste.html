@@ -1,0 +1,17 @@
+{% extends "restaurant/base.html" %} {% block title %}Log Waste{% endblock %} {%
+block content %}
+<h1>Log Waste</h1>
+<form method="post">
+  {% csrf_token %}
+  <label>Ingredient</label>{{ form.ingredient }} <label>Quantity</label>{{
+  form.quantity }} <label>Reason</label>{{ form.reason }} <label>Note</label>{{
+  form.note }}
+  <div style="margin-top: 12px">
+    <button
+      class="btn danger"
+      type="submit">
+      Save
+    </button>
+  </div>
+</form>
+{% endblock %}

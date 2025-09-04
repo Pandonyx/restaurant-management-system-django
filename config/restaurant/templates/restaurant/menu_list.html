@@ -1,19 +1,22 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>Restaurant Menu</title>
-  </head>
-  <body>
-    <h1>Menu</h1>
-    <ul>
-      {% for item in items %}
+{% extends "restaurant/base.html" %} {% block title %}Menu{% endblock %} {%
+block content %}
+<h1>Menu</h1>
+<div class="cards">
+  {% for c in categories %}
+  <div class="card">
+    <h3 style="margin: 4px 0 8px">{{ c.name }}</h3>
+    <ul style="margin: 0; padding-left: 18px">
+      {% for i in c.items.all %}
       <li>
-        {{ item.name }} - {{ item.price }} {% if item.available %} (Available)
-        {% else %} (Not available) {% endif %}
+        {{ i.name }} — {{ i.price }} {% if not i.available %}<span class="pill"
+          >unavailable</span
+        >{% endif %}
       </li>
       {% empty %}
-      <li>No menu items found.</li>
+      <li class="muted">No items yet.</li>
       {% endfor %}
     </ul>
-  </body>
-</html>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

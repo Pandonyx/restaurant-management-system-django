@@ -1,27 +1,39 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>Restaurant Tables</title>
-  </head>
-  <body>
-    <h1>Tables</h1>
-    <table
-      border="1"
-      cellpadding="5">
-      <tr>
-        <th>Number</th>
-        <th>Seats</th>
-      </tr>
-      {% for table in tables %}
-      <tr>
-        <td>{{ table.number }}</td>
-        <td>{{ table.seats }}</td>
-      </tr>
-      {% empty %}
-      <tr>
-        <td colspan="2">No tables found.</td>
-      </tr>
-      {% endfor %}
-    </table>
-  </body>
-</html>
+{% extends "restaurant/base.html" %} {% block title %}Tables{% endblock %} {%
+block content %}
+<h1>Tables</h1>
+<table>
+  <tr>
+    <th>#</th>
+    <th>Seats</th>
+    <th>Status</th>
+    <th>Action</th>
+  </tr>
+  {% for table, order in rows %}
+  <tr>
+    <td>{{ table.number }}</td>
+    <td>{{ table.seats }}</td>
+    <td>
+      {% if order %}
+      <span class="pill">Open #{{ order.id }}</span>
+      {% else %}
+      <span class="pill ready">Free</span>
+      {% endif %}
+    </td>
+    <td>
+      {% if order %}
+      <a
+        class="btn"
+        href="{% url 'restaurant:order_detail' order.id %}"
+        >View Order</a
+      >
+      {% else %}
+      <a
+        class="btn"
+        href="{% url 'restaurant:start_order' table.id %}"
+        >Start Order</a
+      >
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>

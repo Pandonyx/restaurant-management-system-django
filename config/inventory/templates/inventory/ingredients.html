@@ -1,0 +1,40 @@
+{% extends "restaurant/base.html" %} {% block title %}Inventory{% endblock %} {%
+block content %}
+<h1>Inventory</h1>
+
+<p>
+  <a
+    class="btn ok"
+    href="{% url 'inventory:receive' %}"
+    >Receive stock</a
+  >
+  <a
+    class="btn danger"
+    href="{% url 'inventory:waste' %}"
+    >Log waste</a
+  >
+</p>
+
+<table>
+  <tr>
+    <th>Ingredient</th>
+    <th>Available</th>
+    <th>Unit</th>
+    <th>Low?</th>
+  </tr>
+  {% for ing, qty, low in rows %}
+  <tr>
+    <td>{{ ing.name }}</td>
+    <td>{{ qty }}</td>
+    <td>{{ ing.base_unit }}</td>
+    <td>
+      {% if low %}<span
+        class="pill"
+        style="background: #7f1d1d"
+        >Low</span
+      >{% else %}<span class="pill ready">OK</span>{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

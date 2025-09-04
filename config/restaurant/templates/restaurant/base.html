@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{% block title %}Restaurant System{% endblock %}</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1" />
+    {% load static %}
+    <style>
+      body {
+        margin: 0;
+        background: #0f172a;
+        color: #e5e7eb;
+        font-family: system-ui, Segoe UI, Roboto, Arial, sans-serif;
+      }
+      header {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        background: #0b1220;
+        border-bottom: 1px solid #1f2937;
+        position: sticky;
+        top: 0;
+      }
+      a {
+        color: #93c5fd;
+        text-decoration: none;
+      }
+      nav a {
+        margin-right: 12px;
+      }
+      .wrap {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      .pill {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #1f2937;
+      }
+      .pill.ready {
+        background: #065f46;
+      }
+      .btn {
+        display: inline-block;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid #1f2937;
+        background: #0b1220;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #111827;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #1f2937;
+        text-align: left;
+      }
+      th {
+        background: #0b1220;
+      }
+      .flash {
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: #0b1220;
+        border: 1px solid #1f2937;
+        margin: 12px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <strong>🍽️ Restaurant System</strong>
+        <span style="opacity: 0.7; margin-left: 8px">temporary UI</span>
+      </div>
+      <nav>
+        <a href="{% url 'restaurant:menu_list' %}">Menu</a>
+        <a href="{% url 'restaurant:table_list' %}">Tables</a>
+        <a href="/admin/">Admin</a>
+      </nav>
+    </header>
+
+    <div class="wrap">
+      {% if messages %} {% for m in messages %}
+      <div class="flash">{{ m }}</div>
+      {% endfor %} {% endif %} {% block content %}{% endblock %}
+    </div>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+{% extends "restaurant/base.html" %} {% block title %}Order {{ order.id }}{%
+endblock %} {% block content %}
+<h1>Order #{{ order.id }} — Table {{ order.table.number }}</h1>
+
+<h3>Items</h3>
+<table>
+  <tr>
+    <th>Item</th>
+    <th>Qty</th>
+    <th>Price</th>
+    <th>Line total</th>
+  </tr>
+  {% for oi in order.items.all %}
+  <tr>
+    <td>{{ oi.item.name }}</td>
+    <td>{{ oi.quantity }}</td>
+    <td>{{ oi.item.price }}</td>
+    <td>{{ oi.line_total }}</td>
+  </tr>
+  {% empty %}
+  <tr>
+    <td
+      colspan="4"
+      class="muted">
+      No items yet.
+    </td>
+  </tr>
+  {% endfor %}
+  <tr>
+    <td
+      colspan="3"
+      style="text-align: right">
+      <b>Total</b>
+    </td>
+    <td><b>{{ order.total }}</b></td>
+  </tr>
+</table>
+
+<h3 style="margin-top: 18px">Add item</h3>
+<form
+  method="post"
+  action="{% url 'restaurant:add_to_order' order.id %}">
+  {% csrf_token %}
+  <div style="display: flex; gap: 8px; align-items: center">
+    {{ form.item }} {{ form.quantity }}
+    <button
+      class="btn ok"
+      type="submit">
+      Add
+    </button>
+  </div>
+</form>
+
+{% if order.status == "OPEN" %}
+<p style="margin-top: 14px">
+  <a
+    class="btn warn"
+    href="{% url 'restaurant:close_order' order.id %}"
+    >Close order</a
+  >
+</p>
+{% endif %} {% endblock %}

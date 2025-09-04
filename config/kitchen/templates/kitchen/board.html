@@ -1,0 +1,73 @@
+{% extends "restaurant/base.html" %} {% block title %}Kitchen Board{% endblock
+%} {% block content %}
+<h1>Kitchen Board</h1>
+
+<div class="cards">
+  <div class="card">
+    <h3>Pending</h3>
+    {% for t in pending %}
+    <div style="margin-bottom: 10px">
+      <div>
+        <b>{{ t.order_item.quantity }} × {{ t.order_item.item.name }}</b>
+      </div>
+      <div class="muted">
+        Table {{ t.table_number }}{% if t.dietary_labels %} • {{
+        t.dietary_labels|join:", " }}{% endif %}
+      </div>
+      <div style="margin-top: 6px">
+        <a
+          class="btn ok"
+          href="{% url 'kitchen:set_status' t.id 'COOKING' %}"
+          >Start</a
+        >
+        <a
+          class="btn"
+          href="{% url 'kitchen:set_status' t.id 'READY' %}"
+          >Mark Ready</a
+        >
+      </div>
+    </div>
+    {% empty %}
+    <div class="muted">No pending tickets.</div>
+    {% endfor %}
+  </div>
+
+  <div class="card">
+    <h3>Cooking</h3>
+    {% for t in cooking %}
+    <div style="margin-bottom: 10px">
+      <div>
+        <b>{{ t.order_item.quantity }} × {{ t.order_item.item.name }}</b>
+      </div>
+      <div class="muted">
+        Table {{ t.table_number }}{% if t.dietary_labels %} • {{
+        t.dietary_labels|join:", " }}{% endif %}
+      </div>
+      <div style="margin-top: 6px">
+        <a
+          class="btn"
+          href="{% url 'kitchen:set_status' t.id 'READY' %}"
+          >Mark Ready</a
+        >
+      </div>
+    </div>
+    {% empty %}
+    <div class="muted">Nothing cooking.</div>
+    {% endfor %}
+  </div>
+
+  <div class="card">
+    <h3>Ready</h3>
+    {% for t in ready %}
+    <div style="margin-bottom: 10px">
+      <div>
+        <b>{{ t.order_item.quantity }} × {{ t.order_item.item.name }}</b>
+      </div>
+      <div class="pill ready">Ready for Table {{ t.table_number }}</div>
+    </div>
+    {% empty %}
+    <div class="muted">No dishes ready.</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
