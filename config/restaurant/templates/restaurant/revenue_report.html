@@ -1,0 +1,38 @@
+{% extends "restaurant/base.html" %}
+
+{% block title %}Revenue Report{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">Revenue Report for {{ request.user.restaurant.name }}</h1>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-header">Daily Revenue ({{ today|date:"M d, Y" }})</div>
+                <div class="card-body">
+                    <h5 class="card-title">${{ daily_revenue|floatformat:2 }}</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-header">Weekly Revenue (Last 7 Days)</div>
+                <div class="card-body">
+                    <h5 class="card-title">${{ weekly_revenue|floatformat:2 }}</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-header">Monthly Revenue ({{ today|date:"F Y" }})</div>
+                <div class="card-body">
+                    <h5 class="card-title">${{ monthly_revenue|floatformat:2 }}</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="{% url 'restaurant:table_list' %}" class="btn btn-secondary mt-3">Back to Tables</a>
+</div>
+{% endblock %}

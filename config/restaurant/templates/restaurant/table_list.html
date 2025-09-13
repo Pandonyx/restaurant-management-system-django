@@ -1,6 +1,13 @@
 {% extends "restaurant/base.html" %} {% block title %}Tables{% endblock %} {%
 block content %}
 <h1>Tables</h1>
+
+{% if request.user.is_authenticated and request.user.role == 'Owner' %}
+<div class="mb-3">
+    <a href="{% url 'restaurant:revenue_report' %}" class="btn btn-primary">View Revenue Report</a>
+</div>
+{% endif %}
+
 <table>
   <tr>
     <th>#</th>
@@ -22,13 +29,13 @@ block content %}
     <td>
       {% if order %}
       <a
-        class="btn"
+        class="btn btn-info"
         href="{% url 'restaurant:order_detail' order.id %}"
         >View Order</a
       >
       {% else %}
       <a
-        class="btn"
+        class="btn btn-success"
         href="{% url 'restaurant:start_order' table.id %}"
         >Start Order</a
       >

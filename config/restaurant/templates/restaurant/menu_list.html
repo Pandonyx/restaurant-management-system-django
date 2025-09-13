@@ -1,14 +1,15 @@
-{% extends "restaurant/base.html" %} {% block title %}Menu{% endblock %} {%
+{% extends "restaurant/base.html" %} {% block title %}{{ menu_title }}{% endblock %} {%
 block content %}
-<h1>Menu</h1>
+<h1>{{ menu_title }}</h1>
 <div class="cards">
-  {% for c in categories %}
+  {% regroup items by category as grouped_items %}
+  {% for group in grouped_items %}
   <div class="card">
-    <h3 style="margin: 4px 0 8px">{{ c.name }}</h3>
+    <h3 style="margin: 4px 0 8px">{{ group.grouper.name }}</h3>
     <ul style="margin: 0; padding-left: 18px">
-      {% for i in c.items.all %}
+      {% for item in group.list %}
       <li>
-        {{ i.name }} — {{ i.price }} {% if not i.available %}<span class="pill"
+        {{ item.name }} — {{ item.price }} {% if not item.available %}<span class="pill"
           >unavailable</span
         >{% endif %}
       </li>

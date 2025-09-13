@@ -1,8 +1,4 @@
 """
-URL configuration for config project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/5.2/topics/http/urls/
 Examples:
 Function views
     1. Add an import:  from my_app import views
@@ -14,12 +10,20 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+# Import necessary modules
+# Imports necessary modules
 from django.contrib import admin
 from django.urls import path, include
+# Defines the URL patterns for the project
 
+# Defines the URL patterns for the project
 urlpatterns = [
+    # Admin site URL
     path('admin/', admin.site.urls),
+    # Includes the URL patterns from the 'restaurant' app
     path("", include("restaurant.urls", namespace="restaurant")),
     path("kitchen/", include("kitchen.urls", namespace="kitchen")),
-    path("inventory/", include("inventory.urls", namespace="inventory")),
+        path("inventory/", include("inventory.urls", namespace="inventory")),
+    path("api/accounts/", include("accounts.api_urls")),
 ]
+
